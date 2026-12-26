@@ -6,7 +6,7 @@
 
 [双人换装](play.gif)录自 [W&W Wiki 蒂罗尔篇](https://ww-wiki.fluorescentmice.fun/#/research/books/stickers/dolly/world?plate=tyrol)。[图注释读](reader.gif)录自[意大利篇「看图版」](https://ww-wiki.fluorescentmice.fun/#/research/books/stickers/dolly/world?plate=italy&view=read)，依次悬停在玩具驴和捧花帽裙装的图注上。录制时叠加了鼠标指针。
 
-[帽檐动图](pivot.gif)用本地试衣间的 [fitting](../demo/gallery.js) 逐帧渲染，角度从 −20° 变化到 +20° 再转回。网页和动图共用同一套裁线与佩戴位置。
+[帽檐特写](pivot.gif)录自蒂罗尔篇。互换羽饰帽后，汉斯头上的帽子从 −13° 转到 16°，多莉头上的帽子从 14° 转到 −15°。录制时用绿点标出了前后片共用的旋转中心。
 
 `npm run proof` 使用已保存的遮罩和识别稿，生成[封面](cover.jpg)、[试穿](comparison.png)、[帽檐](brim.png)、[三角度试戴](angles.png)、[模型对比](models.png)和[图注](captions.png)静态图。运行时无需连接 Wiki，也不会覆盖 GIF。
 

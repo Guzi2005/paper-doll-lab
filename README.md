@@ -15,12 +15,14 @@
 <a id="pivot"></a>
 ## 帽檐分层
 
-沿帽檐剪一道缝，前片压住头发，后片藏在脑后。两片绕同一个锚点转动。
+前檐压住额发，后沿藏在脑后。左右拖动帽子，两片绕同一个锚点（绿点）旋转。
 
-<picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset="docs/brim.png">
-  <img src="docs/pivot.gif" alt="整顶覆盖、帽檐切缝和分层试戴。红帽左右转动 20°，靛蓝锚点保持不动">
-</picture>
+<a href="https://ww-wiki.fluorescentmice.fun/#/research/books/stickers/dolly/world?plate=tyrol">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="docs/pivot.png">
+    <img src="docs/pivot.gif" alt="蒂罗尔篇。多莉和汉斯互换羽饰帽，先转动汉斯头上的橄榄色帽子，再转动多莉头上的白帽。绿点标出各自的固定锚点">
+  </picture>
+</a>
 
 <a id="rembg"></a>
 ## 白袖与折耳
