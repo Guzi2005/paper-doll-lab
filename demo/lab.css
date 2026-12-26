@@ -1,63 +1,85 @@
 *{box-sizing:border-box}
-:root{--paper:#faf4e6;--ink:#143f40;--rust:#aa432b;--line:#cbbfa8}
-body{background:var(--paper);color:var(--ink);margin:0;font:15px/1.5 system-ui,sans-serif}
+/* W&W Wiki · site palette and the paper used in the sticker book. */
+:root{
+  --paper:#faf9f2;
+  --paper-deep:#e3f2eb;
+  --ink:#343a45;
+  --ink-soft:#626b72;
+  --indigo:#3936a5;
+  --indigo-deep:#292780;
+  --rust:#bb4e59;
+  --sage:#247d72;
+  --line:#d6e3dc;
+  --line-dark:#9bbdb2;
+  --header-rule:#39b8a6;
+  --fiber:#92795904;
+  --cut-shadow:#492b2033;
+}
+body{border-top:3px solid var(--header-rule);background:var(--paper);color:var(--ink);margin:0;font:15px/1.5 system-ui,sans-serif}
 main{max-width:1300px;margin:auto;padding:0 3vw 60px}
 section{padding:28px 0 20px}
 #comparison{padding-inline:24px;margin-inline:-24px;background:var(--paper)}
 @media(max-width:800px){#comparison{padding-inline:0;margin-inline:0}}
 header,.controls,label,.exports,#status{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 header,.controls,#status{justify-content:space-between}
-header{align-items:flex-end;padding:4px 0 18px;border-bottom:2px solid}
+header{align-items:flex-end;padding:14px 0 18px;border-bottom:1px solid var(--line-dark)}
 .kicker,footer,b,#status,output{font:600 12px/1.5 'Courier New',monospace;letter-spacing:.06em}
-.kicker,b,em,output{color:var(--rust)}
+.kicker,b,em{color:var(--rust)}
+header p,footer,#status{color:var(--ink-soft)}
+output{color:var(--sage)}
 h1,h2,p{margin:0}
 h1,h2{font:normal clamp(42px,5.6vw,74px)/1.08 Georgia,serif;letter-spacing:-.05em}
 h2{font-size:38px;margin:6px 0 17px}
 header p{font:italic 20px/1.4 Georgia;text-align:right;margin-bottom:5px}
 .controls{padding:15px 0;border-bottom:1px solid var(--line)}
-select,button{border:1px solid var(--line);color:inherit;background:none;padding:7px 15px;font:inherit;cursor:pointer;border-radius:3px}
-button:hover,.exports button:first-child{background:var(--ink);color:var(--paper)}
-input{max-width:100%;accent-color:var(--rust)}
+select,button{border:1px solid var(--line);color:inherit;background:none;padding:7px 15px;font:inherit;cursor:pointer;border-radius:0}
+button:enabled:hover{background:var(--paper-deep);color:var(--indigo)}
+#wear,.exports button:first-child:enabled{background:var(--sage);border-color:var(--sage);color:white}
+#wear:hover,.exports button:first-child:enabled:hover{background:var(--indigo-deep);border-color:var(--indigo-deep)}
+:focus-visible{outline:2px solid var(--indigo);outline-offset:2px}
+button:disabled{opacity:.5;cursor:default}
+input{max-width:100%;accent-color:var(--sage)}
 input[type=range]{width:clamp(80px,11vw,145px)}
 .strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
 figure{margin:0}
 figcaption{font:22px Georgia,serif;margin:18px 0 12px}
 b{margin-right:8px}
-canvas{display:block;width:100%;aspect-ratio:324/402;object-fit:contain;background:#204949}
-#scan{background:#efe6d6;outline:1px solid var(--line)}
+canvas{display:block;width:100%;aspect-ratio:324/402;object-fit:contain;background:var(--paper-deep)}
+#scan{background:var(--paper);outline:1px solid var(--line)}
 footer{letter-spacing:0;padding:10px 0}
 #status{padding:13px 0;border-block:1px solid var(--line)}
 #status.bad,#message{color:var(--rust)}
 #own{border-top:1px solid var(--line)}
 @media(max-width:900px){.strip{grid-template-columns:repeat(2,minmax(0,1fr))}header p{text-align:left}.controls{justify-content:start}}
 @media(max-width:490px){.strip{grid-template-columns:minmax(0,1fr)}main{padding:0 6vw}label{max-width:100%;gap:6px}}
-a{color:inherit;text-underline-offset:4px}
+a{color:var(--indigo);text-underline-offset:3px}
+a:hover{color:var(--rust)}
 .gallery{display:grid;gap:18px;padding:13px 22px 24px;margin:0 -22px;background:var(--paper)}
 .gallery figure{min-width:0}
 .gallery figcaption{margin:2px 0 13px;font-size:clamp(15px,2.1vw,26px);white-space:nowrap}
 .gallery b{font:italic 1em Georgia,serif}
-.gallery canvas{aspect-ratio:auto;background:#164346}
+.gallery canvas{aspect-ratio:auto}
 #wardrobe{grid-template-columns:repeat(4,minmax(0,1fr))}
 #fitting{grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line)}
 #turns{grid-template-columns:repeat(3,minmax(0,1fr));padding-top:0}
 #turns button{border:0;padding:0;font:italic clamp(16px,2.4vw,28px) Georgia,serif}
 #turns canvas{margin-bottom:9px}
-#turns button:hover canvas{background:#215757}
-#original{background:#fffef6;outline:1px solid var(--line)}
+#turns button[aria-pressed=true]{background:var(--rust);color:white}
+#turns button:hover canvas{background:var(--line)}
+#original{background:white;outline:1px solid var(--line)}
 #models{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
 #models span{font:clamp(11px,2vw,24px) Georgia,serif;text-align:center;align-self:center}
 #models canvas{box-sizing:border-box;height:clamp(85px,18vw,216px);padding:5px}
 #models .sample-costume{height:clamp(119px,29vw,350px)}
 #models canvas:nth-of-type(4n+1){background:white;outline:1px solid var(--line)}
 @media(max-width:600px){#models{gap:5px}#models canvas{padding:1px}}
-#pins{background:#225458}
 #captions p{margin-block:16px}
 #labels{padding:12px 22px 21px;margin-inline:-22px;background:var(--paper)}
 .caption-row{display:grid;grid-template-columns:23% 23% 34% 20%;text-align:center;align-items:center;gap:0;overflow-wrap:anywhere}
 .caption-row:first-child{padding-bottom:11px;font:clamp(13px,2vw,24px) Georgia,serif}
 .caption-row:not(:first-child){padding-block:12px;border-top:1px solid var(--line)}
-.caption-row canvas{height:clamp(88px,11vw,125px);background:#fff}
-.caption-row canvas:last-child{background:var(--ink);padding:8px;box-sizing:border-box}
+.caption-row canvas{height:clamp(88px,11vw,125px);background:white}
+.caption-row canvas:last-child{background:var(--paper-deep);padding:8px;box-sizing:border-box}
 .caption-row span{padding:0 5px}
 .caption-row:not(:first-child) span:nth-child(2){white-space:pre-line;font:clamp(12px,1.5vw,19px)/1.4 'Courier New',monospace}
 .caption-row:not(:first-child) span:nth-child(3){font:italic clamp(15px,2.1vw,26px) Georgia,serif;color:var(--rust)}

@@ -98,7 +98,10 @@ function draw(legacy=false){
   }catch(e){message(e.message,true)}
 }
 function tilt(){
-  $('tiltOut').value=$('tilt').value+'°';fitting(print,+$('tilt').value);
+  const angle=+$('tilt').value;
+  $('tiltOut').value=angle+'°';fitting(print,angle);
+  for(const b of document.querySelectorAll('#turns button'))
+    b.setAttribute('aria-pressed',String(+b.dataset.angle===angle));
   if($('look').value==='beppo')wardrobe(print,'beppo',+$('tilt').value);
 }
 function save(name,blob){

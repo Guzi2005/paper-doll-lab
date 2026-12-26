@@ -1,30 +1,28 @@
 import {surface} from './print.js';
 import {wardrobe} from './wardrobe.js';
+import {color} from './palette.js';
 
-const cream='#fff1cf',gold='#edbe75',rose='#ff8c75';
+const paper=color('paper'),ink=color('ink'),sage=color('sage'),rust=color('rust');
+const rule=color('line-dark');
 function flower(g,x,y,r,color){
   g.save();g.translate(x,y);g.fillStyle=color;
   for(let k=0;k<6;k++){
     g.rotate(Math.PI/3);
     g.beginPath();g.ellipse(0,-r*.54,r*.26,r*.45,0,0,Math.PI*2);g.fill();
   }
-  g.fillStyle=cream;g.beginPath();g.arc(0,0,r*.24,0,Math.PI*2);g.fill();g.restore();
-}
-function star(g,x,y,r){
-  g.save();g.translate(x,y);g.scale(r,r);g.fillStyle=gold;
-  g.fill(new Path2D('M0 -1.25Q.08 -.07 .84 0Q.08 .07 0 1.25Q-.08 .07 -.84 0Q-.08 -.07 0 -1.25Z'));g.restore();
+  g.fillStyle=paper;g.beginPath();g.arc(0,0,r*.24,0,Math.PI*2);g.fill();g.restore();
 }
 function scissors(g,x,y){
   g.save();g.translate(x,y);g.lineCap='round';g.lineWidth=5;g.setLineDash([]);
   g.rotate(-.08);
-  g.strokeStyle=gold;g.fillStyle=gold;
+  g.strokeStyle=sage;g.fillStyle=sage;
   for(const sign of [1,-1]){
     g.save();g.scale(1,sign);
     g.beginPath();g.ellipse(-43,17,17,12,-.42,0,Math.PI*2);g.stroke();
     g.fill(new Path2D('M-28 15L-31 10Q-15 5 -4 -4L68 -22Q65 -16 44 -10L3 4Q-7 4 -28 15Z'));
     g.restore();
   }
-  g.fillStyle='#183735';g.beginPath();g.arc(0,0,2.8,0,Math.PI*2);g.fill();g.restore();
+  g.fillStyle=paper;g.beginPath();g.arc(0,0,2.8,0,Math.PI*2);g.fill();g.restore();
 }
 
 // Alternating sprigs and tiny lozenges in a two-colour textile repeat.
@@ -37,11 +35,11 @@ function damask(){
     g.save();g.translate(81*i,94*j);
     for(const side of [1,-1]){
       g.save();g.scale(side,1);
-      g.strokeStyle='#042c30';g.lineWidth=2;
+      g.strokeStyle=rule;g.lineWidth=2;
       g.stroke(new Path2D('M0 -94 C7 -32 76 -48 81 0 C76 48 7 32 0 94'));
-      g.fillStyle='#023037';g.fill(leaf);
-      g.strokeStyle='#56837a';g.stroke(stem);
-      g.fillStyle='#578278';
+      g.fillStyle=sage;g.fill(leaf);
+      g.strokeStyle=sage;g.stroke(stem);
+      g.fillStyle=sage;
       g.fill(new Path2D('M44 0L51 -9L58 0L51 9Z M0 62L4 69L0 76Z'));
       g.restore();
     }
@@ -51,20 +49,20 @@ function damask(){
 }
 
 function cloth(g,w,h){
-  const shade=g.createRadialGradient(w/2,h/2,40,w/2,h/2,w*.6);
-  shade.addColorStop(0,'#246260');shade.addColorStop(.62,'#164d4e');shade.addColorStop(1,'#0b353c');
-  g.fillStyle=shade;g.fillRect(0,0,w,h);
-  g.save();g.globalAlpha=.235;
+  g.fillStyle=paper;g.fillRect(0,0,w,h);
+  g.fillStyle=color('fiber');
+  for(let y=0;y<h;y+=8)g.fillRect(0,y,w,2);
+  g.save();g.globalAlpha=.067;
   g.fillStyle=g.createPattern(damask(),'repeat');g.fillRect(0,0,w,h);
   g.restore();
-  g.strokeStyle='#e8ba78';g.lineWidth=2;
+  g.strokeStyle=rule;g.lineWidth=2;
   g.stroke(new Path2D('M67 30H1853Q1853 67 1890 67V1069Q1853 1069 1853 1106H67Q67 1069 30 1069V67Q67 67 67 30Z'));
-  for(const x of [39,w-39])for(const y of [39,h-39])flower(g,x,y,17,rose);
+  for(const x of [39,w-39])for(const y of [39,h-39])flower(g,x,y,17,rust);
 }
 
 function masthead(g){
   const type=' "Baskerville Old Face",Georgia,serif';
-  const words=[['Papier','151px'+type,cream,-4],['à','italic 122px Georgia,serif',rose,0],['Porter','151px'+type,cream,-4]];
+  const words=[['Papier','151px'+type,ink,-4],['à','italic 122px Georgia,serif',rust,0],['Porter','151px'+type,ink,-4]];
   const widths=words.map(([word,font,,tracking])=>{
     g.font=font;g.letterSpacing=tracking+'px';return g.measureText(word).width;
   });
@@ -79,15 +77,15 @@ function masthead(g){
   for(const side of [1,-1]){
     g.save();
     if(side===-1){g.translate(1920,0);g.scale(-1,1)}
-    g.strokeStyle=gold;g.lineWidth=2.5;g.setLineDash([12,10]);
+    g.strokeStyle=sage;g.lineWidth=2.5;g.setLineDash([12,10]);
     g.beginPath();g.moveTo(88,110);g.bezierCurveTo(160,124,206,82,285,107);
     g.moveTo(444,108);g.quadraticCurveTo(467,98,left-42,106);g.stroke();
     scissors(g,365,110);g.restore();
   }
 }
 
-// Draw each cutout over a narrow ivory paper edge, in output pixels.
-function paste(g,img,rect,x,y,w,h,rim=4){
+// Draw each cutout over a narrow paper edge, in output pixels.
+function paste(g,img,rect,x,y,w,h,rim=2){
   const s=Math.min(w/rect[2],h/rect[3]);
   const tw=Math.round(s*rect[2]),th=Math.round(s*rect[3]);
   const cut=surface(tw,th),p=cut.getContext('2d');
@@ -98,21 +96,10 @@ function paste(g,img,rect,x,y,w,h,rim=4){
     const t=i*Math.PI/12;
     m.drawImage(cut,10+Math.cos(t)*rim,10+Math.sin(t)*rim);
   }
-  m.globalCompositeOperation='source-in';m.fillStyle='#fff5d9';m.fillRect(0,0,tw+20,th+20);
+  m.globalCompositeOperation='source-in';m.fillStyle=paper;m.fillRect(0,0,tw+20,th+20);
   m.globalCompositeOperation='source-over';m.drawImage(cut,10,10);
-  g.save();g.shadowColor='rgba(3,16,22,.45)';g.shadowOffsetY=9;g.shadowOffsetX=4;g.shadowBlur=10;
+  g.save();g.shadowColor=color('cut-shadow');g.shadowOffsetY=5;g.shadowOffsetX=2;g.shadowBlur=4;
   g.drawImage(mounted,Math.round(x-mounted.width/2),Math.round(y-mounted.height/2));g.restore();
-}
-
-function grain(g,w,h){
-  const rgba=g.getImageData(0,0,w,h);
-  let seed=1917;
-  for(let i=0;i<rgba.data.length;i+=4){
-    seed=(1664525*seed+1013904223)>>>0;
-    const shift=(seed/4294967296-.5)*13;
-    for(let k=i;k<i+3;k++)rgba.data[k]+=shift;
-  }
-  g.putImageData(rgba,0,0);
 }
 
 // Print the demo's actual Dolly between two sets of three aligned columns.
@@ -132,11 +119,10 @@ export async function cover(print){
   const [dx,dy,dw,dh]=print.cuts.dolly.box;
   const doll=surface(dw,dh),p=doll.getContext('2d');
   p.translate(-dx,-dy);print.draw(p,'dolly');
-  paste(g,doll,[0,0,doll.width,doll.height],960,536,289,687,6);
-  for(const [x,y,r] of [[818,246,13],[1116,378,11],[831,736,11],[1091,800,16],[800,790,6],[1117,759,6],[1124,263,7],[807,362,7]])star(g,x,y,r);
-  g.lineWidth=2;g.strokeStyle='#deb678';g.setLineDash([10,10]);
+  paste(g,doll,[0,0,doll.width,doll.height],960,536,289,687,3);
+
+  g.lineWidth=2;g.strokeStyle=rule;g.setLineDash([10,10]);
   g.stroke(new Path2D('M76 906H1844'));g.setLineDash([]);
   row(['japan/fan','italy/toy','china/dog','spain/bouquet','egypt/box','india/elephant','egypt/camel'],1006,165,142,[170,423,678,960,1242,1497,1750]);
-  grain(g,c.width,c.height);
   return c;
 }

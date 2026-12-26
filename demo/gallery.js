@@ -1,3 +1,4 @@
+import {color} from './palette.js';
 // Keep the presentation and the parser separate. All three hat views
 // share the same pivot, anchors and pixels.
 import {pivotOf} from '../src/pose.js';
@@ -46,9 +47,9 @@ export function fitting(print,angle){
   g.translate(240,235);g.rotate(angle*Math.PI/180);g.scale(1.24,1.24);g.translate(-cx,-cy);
   print.draw(g,'hat',false);
   g.clip(print.cuts.hat.shape);
-  g.strokeStyle='#064843';g.lineWidth=5;g.stroke(print.seam);
-  g.strokeStyle='#ffe7a6';g.lineWidth=2;g.stroke(print.seam);
-  g.strokeStyle='#0e4845';g.lineWidth=3;g.fillStyle='#fff4d0';
+  g.strokeStyle=color('ink');g.lineWidth=5;g.stroke(print.seam);
+  g.strokeStyle=color('paper');g.lineWidth=2;g.stroke(print.seam);
+  g.strokeStyle=color('ink');g.lineWidth=3;g.fillStyle=color('paper');
   for(const [a,b] of print.pins){
     g.beginPath();g.arc(a,b,6,0,Math.PI*2);g.fill();g.stroke();
   }
@@ -56,9 +57,9 @@ export function fitting(print,angle){
 }
 
 function pin(g,x,y){
-  g.fillStyle='#ffd575';g.strokeStyle='#442824';g.lineWidth=2.4;
+  g.fillStyle=color('indigo');g.strokeStyle=color('paper');g.lineWidth=2.4;
   g.beginPath();g.arc(x,y,9,0,Math.PI*2);g.fill();g.stroke();
-  g.fillStyle='#442824';g.beginPath();g.arc(x,y,2.8,0,Math.PI*2);g.fill();
+  g.fillStyle=color('paper');g.beginPath();g.arc(x,y,2.8,0,Math.PI*2);g.fill();
 }
 
 // The three views are real try-ons. The guide line follows the brim, while
@@ -72,8 +73,9 @@ export function turns(print){
     g.drawImage(print.wearer('beppo',{tilt}),0,0);
     g.translate(x,y);
     g.save();g.rotate(tilt*Math.PI/180);g.setLineDash([6,5]);
-    g.lineWidth=2;g.strokeStyle='#ffdf99';
-    g.beginPath();g.moveTo(-164,0);g.lineTo(164,0);g.stroke();g.restore();
+    g.beginPath();g.moveTo(-164,0);g.lineTo(164,0);
+    g.lineWidth=3.5;g.strokeStyle=color('paper');g.stroke();
+    g.lineWidth=1.7;g.strokeStyle=color('indigo');g.stroke();g.restore();
     pin(g,0,0);
   }
 }

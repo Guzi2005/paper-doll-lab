@@ -1,3 +1,4 @@
+import {color} from './palette.js';
 import {pieces} from './italy.js';
 import {surface} from './print.js';
 import {matchCaptions} from '../src/captions.js';
@@ -26,7 +27,7 @@ export async function labels(print,root){
     const paint=highlight=>{
       g.drawImage(print.scan,-x,-y);
       if(!highlight)return;
-      g.lineWidth=1;g.strokeStyle='#9f391e';
+      g.lineWidth=1;g.strokeStyle=color('rust');
       for(const {quad} of lines){
         g.beginPath();
         for(const [a,b] of quad)g.lineTo(a-x,b-y);
