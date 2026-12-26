@@ -3,12 +3,12 @@
 <p align="center">把老图版上的纸偶、衣裙和配饰剪成透明图层，在浏览器里换装。<br>
 <em>Cut out and dress paper dolls from scanned sheets.</em></p>
 
-<p align="center"><a href="https://ww-wiki.fluorescentmice.fun/#/research/books/stickers/dolly/world?plate=italy">在线换装</a>　·　<a href="#quick-start">本地运行</a>　·　<a href="docs/workflow.md">导入图版</a>　·　<a href="docs/method.md">裁切原理</a></p>
+<p align="center"><a href="https://ww-wiki.fluorescentmice.fun/#/research/books/stickers/dolly/world?plate=tyrol">在线换装</a>　·　<a href="#quick-start">本地运行</a>　·　<a href="docs/workflow.md">导入图版</a>　·　<a href="docs/method.md">裁切原理</a></p>
 
-<a href="https://ww-wiki.fluorescentmice.fun/#/research/books/stickers/dolly/world?plate=italy">
+<a href="https://ww-wiki.fluorescentmice.fun/#/research/books/stickers/dolly/world?plate=tyrol">
   <picture>
     <source media="(prefers-reduced-motion: reduce)" srcset="docs/play.png">
-    <img src="docs/play.gif" alt="在 W&amp;W Wiki 给多莉穿上铃鼓装，再为贝波添上吉他，转动红帽">
+    <img src="docs/play.gif" alt="蒂罗尔篇。多莉和汉斯站在山屋前，多莉换上花裙和流苏帽，再换回花篮装和羽饰帽">
   </picture>
 </a>
 
@@ -30,11 +30,16 @@
 ![从左至右为原图、U²-Net、U²-Netp 和纸上裁衣的裁切结果](docs/models.png)
 
 <a id="captions"></a>
-## 图注校对
+## 图注识别
 
-程序按图注框将 [RapidOCR](https://github.com/RapidAI/RapidOCR) 识别的文字配回贴片，原字和校订稿并排显示。[查看原图版](https://ww-wiki.fluorescentmice.fun/#/research/books/stickers/dolly/world?plate=italy&piece=guitar&view=read)
+把鼠标移到[图版](https://ww-wiki.fluorescentmice.fun/#/research/books/stickers/dolly/world?plate=italy&view=read)上的手写图注处，红线会勾出对应的贴片，气泡里显示原字和释读。[OCR 识别与校订对照](docs/captions.png)
 
-![三件贴片的图注对照。吉他的识别稿把 GUITAR 读成了 GUTAR](docs/captions.png)
+<a href="https://ww-wiki.fluorescentmice.fun/#/research/books/stickers/dolly/world?plate=italy&amp;view=read">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="docs/reader.png">
+    <img src="docs/reader.gif" alt="意大利篇。鼠标依次悬停在玩具驴和捧花帽裙装的图注上，贴片高亮，旁边弹出原字和释读">
+  </picture>
+</a>
 
 <a id="quick-start"></a>
 ## 本地运行

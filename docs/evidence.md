@@ -1,10 +1,10 @@
-# 意大利篇复测
+# 演示与复测
 
-[返回首页](../README.md) · [图版](../demo/italy.webp) · [裁线与佩戴位置](../demo/italy.js)
+[返回首页](../README.md) · [意大利篇图版](../demo/italy.webp) · [裁线与佩戴位置](../demo/italy.js)
 
 ## 演示来源
 
-[换装](play.gif)录自 [W&W Wiki 意大利篇](https://ww-wiki.fluorescentmice.fun/#/research/books/stickers/dolly/world?plate=italy)。两位纸偶同场，依次拖放铃鼓装、吉他和红帽。左右拖动帽子可调节角度。[读图界面](reader.png)点选了吉他。
+[双人换装](play.gif)录自 [W&W Wiki 蒂罗尔篇](https://ww-wiki.fluorescentmice.fun/#/research/books/stickers/dolly/world?plate=tyrol)。[图注释读](reader.gif)录自[意大利篇「看图版」](https://ww-wiki.fluorescentmice.fun/#/research/books/stickers/dolly/world?plate=italy&view=read)，依次悬停在玩具驴和捧花帽裙装的图注上。录制时叠加了鼠标指针。
 
 [帽檐动图](pivot.gif)用本地试衣间的 [fitting](../demo/gallery.js) 逐帧渲染，角度从 −20° 变化到 +20° 再转回。网页和动图共用同一套裁线与佩戴位置。
 
@@ -52,6 +52,8 @@ npm run proof
 ```
 
 ## 图注识别与校订
+
+![原字、识别稿与校订稿。吉他图注中的 GUITAR 被识别成了 GUTAR](captions.png)
 
 [OCR 脚本](../tools/recognize.py)只读取图像。使用 [RapidOCR](https://github.com/RapidAI/RapidOCR) 全页检测，最长边上限 1600，关闭方向分类。每行保存四角坐标、原始文字和模型分值。分值不代表正确率。示例使用 Python 3.12.11 和 rapidocr_onnxruntime 1.4.4。
 

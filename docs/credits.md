@@ -1,6 +1,6 @@
 # 图版来源与许可
 
-[换装动图](play.gif)、[双人试穿](play.png)和[图注气泡](reader.png)来自 [W&W Wiki 意大利篇](https://ww-wiki.fluorescentmice.fun/#/research/books/stickers/dolly/world?plate=italy)。[帽檐动图](pivot.gif)由本地示例渲染。
+[双人换装](play.gif)和[合照](play.png)来自 [W&W Wiki 蒂罗尔篇](https://ww-wiki.fluorescentmice.fun/#/research/books/stickers/dolly/world?plate=tyrol)。[图注动图](reader.gif)和[释读气泡](reader.png)来自[意大利篇](https://ww-wiki.fluorescentmice.fun/#/research/books/stickers/dolly/world?plate=italy&view=read)。[帽檐动图](pivot.gif)由本地示例渲染。
 
 [封面](../demo/cover.js)以意大利篇的多莉为中心，两侧与下方的[纸片](../demo/wardrobe.webp)选自 [W&W Wiki 收藏的《环球旅行》各篇](https://ww-wiki.fluorescentmice.fun/#/research/books/stickers/dolly/world)。[索引](../demo/wardrobe.js)按篇名和纸片编号记录位置。鞋子一排中，苏格兰篇的两只鞋原本就能分别剪下，其余五双是为封面截取的局部。花叶底纹、纸边、剪刀与字样由浏览器绘制。
 
