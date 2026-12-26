@@ -9,6 +9,8 @@ function checkPiece(p,w,h){
   const [x,y,width,height]=p.box;
   if(x<0||y<0||width<2||height<2||x+width>w||y+height>h||width*height>6000000)
     throw Error('Invalid or very large crop. Check the scan dimensions.');
+  if(p.pivot!==undefined&&(!tuple(p.pivot,2)||p.pivot[0]<x||p.pivot[0]>x+width||
+    p.pivot[1]<y||p.pivot[1]>y+height))throw Error('Pivot must lie within the crop');
   if(p.review){
     const {pins=[],keep=[],exclude=[]}=p.review;
     if(![keep,exclude].every(list=>Array.isArray(list)&&list.every(path))||

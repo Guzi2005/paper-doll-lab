@@ -1,6 +1,7 @@
 import {pieces} from './italy.js';
 import {brimPath} from '../src/brim.js';
 import {batch} from '../src/sheet.js';
+import {pose} from '../src/pose.js';
 
 export function surface(w,h){
   const c=document.createElement('canvas');
@@ -32,28 +33,28 @@ export async function preparePrint(){
   }
   const pins=[[441,1218],[452,1184],[480,1156],[520,1139],[565,1133],[621,1142],[661,1159],[680,1178],[686,1196]];
   const pixels=g.getImageData(0,0,scan.width,scan.height).data;
-  const seam=new Path2D(brimPath(pins,0,(x,y)=>{
+  const seam=new Path2D(brimPath([[432,1299],...pins,[703,1280]],0,(x,y)=>{
     const i=(Math.round(x)+Math.round(y)*scan.width)*4;
     return .299*pixels[i]+.587*pixels[i+1]+.114*pixels[i+2];
   }));
   const scarf=new Path2D(cuts.scarf.front);
 
   function draw(ctx,id,offset=true,front=false,tilt=0){
-    const piece=cuts[id],[x,y,w,h]=piece.box;
+    const piece=cuts[id];
     ctx.save();
-    if(offset&&piece.offset)ctx.translate(...piece.offset);
-    ctx.translate(x+w/2,y+h/2);ctx.rotate(tilt*Math.PI/180);ctx.translate(-x-w/2,-y-h/2);
+    ctx.transform(...pose(piece,tilt,offset));
     if(front)ctx.clip(id==='hat'?seam:scarf);
     ctx.clip(piece.shape,'evenodd');
     ctx.drawImage(scan,0,0);
     ctx.restore();
   }
 
+  const origin={dolly:[-515,3],beppo:[-73,-505]};
   function wearer(id,{tilt=0,flat=false,dressed=true}={}){
     const girl=id==='dolly';
     const hat=girl?'scarf':'hat';
     const result=surface(450,880),ctx=result.getContext('2d');
-    ctx.translate(girl?-515:-73,girl?3:-505);
+    ctx.translate(...origin[id]);
     if(dressed&&!flat)draw(ctx,hat,true,false,tilt);
     draw(ctx,id);
     if(dressed){
@@ -62,5 +63,5 @@ export async function preparePrint(){
     }
     return result;
   }
-  return {scan,proofs,cuts,draw,wearer,seam,pins};
+  return {scan,proofs,cuts,draw,wearer,seam,pins,origin,checkpoints};
 }

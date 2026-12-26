@@ -12,7 +12,7 @@ try{
   page.on('pageerror',e=>errors.push(e.message));
   await page.goto(server.url);
   const report=await page.evaluate(async()=>{
-    const {print}=await import('/demo/lab.js');
+    const {print,comparison,captions}=await import('/demo/lab.js');
     const {cover}=await import('/demo/cover.js');
     const counts=print.proofs.map(p=>[p.id,p.status,p.metrics?.iou]);
     // Compare both passes with the approved geometry, including the wearing offset.
@@ -36,9 +36,16 @@ try{
       if(!gold.some(v=>v)||gold.some((v,i)=>v!==actual[i]))throw Error('Approved scarf changed');
     }
     const banner=await cover(print);
-    return {counts,jpeg:banner.toDataURL('image/jpeg',.92).split(',')[1]};
+    return {counts,rows:comparison.rows,linked:captions.regions.filter(r=>r.lines.length).length,
+      jpeg:banner.toDataURL('image/jpeg',.92).split(',')[1]};
   });
   assert.equal(report.counts.length,6);
+  assert.equal(report.linked,6);
+  const models=['rembg-u2net','rembg-u2netp','guided'];
+  const passed=models.map((_,i)=>report.rows.filter(r=>Number(r.alpha[i]>=128)===r.keep).length);
+  assert.equal(report.rows.length,13);
+  assert.deepEqual(passed,[11,10,13]);
+  await writeFile('docs/points.json',JSON.stringify({models,threshold:128,passed,rows:report.rows},null,2)+'\n');
   assert.deepEqual(report.counts.filter(([,state])=>state==='locked').map(([id])=>id),['scarf']);
   for(const [id,state,iou] of report.counts){
     if(id==='scarf')continue;
@@ -46,6 +53,18 @@ try{
     assert.ok(iou>.94,id+' lost its outline');
   }
   await writeFile('docs/cover.jpg',Buffer.from(report.jpeg,'base64'));
+  for(const angle of [-20,20,0]){
+    await page.locator('#turns [data-angle="'+angle+'"]').click();
+    assert.equal(await page.locator('#tilt').inputValue(),String(angle));
+    assert.equal(await page.locator('#look').inputValue(),'beppo');
+  }
+  await page.locator('#tilt').fill('-5');
+  await page.locator('#boxes').check();
+  await page.locator('#more').click();
+  assert.equal(await page.locator('.caption-row:visible').count(),7);
+  await page.locator('#more').click();
+  await page.locator('#boxes').uncheck();
+  await page.locator('#general').evaluate(el=>el.open=true);
   await page.locator('#look').selectOption('beppo');
   await page.locator('#look').selectOption('dolly');
   await page.locator('#benchmark').evaluate(el=>el.open=true);
@@ -65,7 +84,8 @@ try{
   }
   assert.ok(proof[3].result.iou>proof[3].noFold.iou);
   await page.locator('#reset').click();
-  for(const [id,name] of [['wardrobe','comparison'],['fitting','brim']])
+  await page.mouse.move(1,1);
+  for(const [id,name] of [['wardrobe','comparison'],['fitting','brim'],['turns','angles'],['models','models'],['labels','captions']])
     await page.locator('#'+id).screenshot({path:'docs/'+name+'.png'});
   const sample=await page.evaluate(async()=>{
     const {piece,paper,pins}=await import('/demo/fixture.js');

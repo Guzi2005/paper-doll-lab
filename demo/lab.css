@@ -39,10 +39,30 @@ a{color:inherit;text-underline-offset:4px}
 .gallery canvas{aspect-ratio:auto;background:#164346}
 #wardrobe{grid-template-columns:repeat(4,minmax(0,1fr))}
 #fitting{grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line)}
+#turns{grid-template-columns:repeat(3,minmax(0,1fr));padding-top:0}
+#turns button{border:0;padding:0;font:italic clamp(16px,2.4vw,28px) Georgia,serif}
+#turns canvas{margin-bottom:9px}
+#turns button:hover canvas{background:#215757}
 #original{background:#fffef6;outline:1px solid var(--line)}
-#naive{background:#23434a}
-#guided{background:#215659}
+#models{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+#models span{font:clamp(11px,2vw,24px) Georgia,serif;text-align:center;align-self:center}
+#models canvas{box-sizing:border-box;height:clamp(85px,18vw,216px);padding:5px}
+#models .sample-costume{height:clamp(119px,29vw,350px)}
+#models canvas:nth-of-type(4n+1){background:white;outline:1px solid var(--line)}
+@media(max-width:600px){#models{gap:5px}#models canvas{padding:1px}}
 #pins{background:#225458}
+#captions p{margin-block:16px}
+#labels{padding:12px 22px 21px;margin-inline:-22px;background:var(--paper)}
+.caption-row{display:grid;grid-template-columns:23% 23% 34% 20%;text-align:center;align-items:center;gap:0;overflow-wrap:anywhere}
+.caption-row:first-child{padding-bottom:11px;font:clamp(13px,2vw,24px) Georgia,serif}
+.caption-row:not(:first-child){padding-block:12px;border-top:1px solid var(--line)}
+.caption-row canvas{height:clamp(88px,11vw,125px);background:#fff}
+.caption-row canvas:last-child{background:var(--ink);padding:8px;box-sizing:border-box}
+.caption-row span{padding:0 5px}
+.caption-row:not(:first-child) span:nth-child(2){white-space:pre-line;font:clamp(12px,1.5vw,19px)/1.4 'Courier New',monospace}
+.caption-row:not(:first-child) span:nth-child(3){font:italic clamp(15px,2.1vw,26px) Georgia,serif;color:var(--rust)}
+#labels:not(.all) .caption-row:nth-child(n+5){display:none}
+@media(max-width:800px){#labels{margin:0;padding-inline:0}.caption-row span{padding-inline:2px}}
 #own{margin-top:28px}
 details{margin-top:20px}
 summary{font:24px Georgia,serif;cursor:pointer}

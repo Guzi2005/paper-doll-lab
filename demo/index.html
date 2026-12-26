@@ -18,7 +18,7 @@
 </div>
 <section id="wardrobe" class="gallery" aria-label="From sheet to outfit">
 <figure><figcaption><b>01</b> Printed sheet</figcaption><canvas id="original"></canvas></figure>
-<figure><figcaption><b>02</b> Colour key</figcaption><canvas id="naive"></canvas></figure>
+<figure><figcaption><b>02</b> rembg · U²-Net</figcaption><canvas id="naive"></canvas></figure>
 <figure><figcaption><b>03</b> Guided cut</figcaption><canvas id="guided"></canvas></figure>
 <figure><figcaption><b>04</b> Fitted outfit</figcaption><canvas id="worn"></canvas></figure>
 </section>
@@ -27,10 +27,33 @@
 <figure><figcaption><b>02</b> Slit and pins</figcaption><canvas id="pins"></canvas></figure>
 <figure><figcaption><b>03</b> Split brim</figcaption><canvas id="split"></canvas></figure>
 </section>
+<section id="turns" class="gallery" aria-label="Try three angles about the same gold pin">
+<button data-angle="-20"><canvas id="left"></canvas>−20°</button>
+<button data-angle="0"><canvas id="centre"></canvas>0°</button>
+<button data-angle="20"><canvas id="right"></canvas>+20°</button>
+</section>
 <div class="controls">
 <label>Hat tilt <input type="range" id="tilt" min="-24" max="24" value="-5"><output id="tiltOut"></output></label>
 <button id="level">Level hat</button>
 </div>
+<details id="general">
+<summary>Compare both rembg models</summary>
+<p>Same crop with 18 px of context, no manual cleanup. The guided method also uses a rough outline, tab hinges and caption regions.</p>
+<section id="models" class="gallery" aria-label="Raw crops, two rembg models and guided cutouts">
+<span>Printed sheet</span><span>U²-Net</span><span>U²-Netp</span><span>Papier à Porter</span>
+</section>
+</details>
+<section id="captions">
+<div class="controls">
+<h2>Reading the <em>captions</em></h2>
+<label><input id="boxes" type="checkbox"> Show detected lines</label>
+</div>
+<p>RapidOCR reads the whole sheet offline. The demo matches saved lines to hand-marked caption boxes. The edited text stays separate.</p>
+<div id="labels">
+<div class="caption-row"><span>Original</span><span>RapidOCR</span><span>Reviewed</span><span>Cutout</span></div>
+</div>
+<button id="more" aria-expanded="false" aria-controls="labels">All six captions</button>
+</section>
 <section id="own">
 <div class="kicker">LOCAL FILES &nbsp; / &nbsp; Nº 03</div><h2>Bring a <em>sheet</em></h2>
 <p>Choose a scan and its matching JSON manifest. Everything stays in this tab. Export a proposal for review or save an individual PNG. Reset to restore the sample.</p>

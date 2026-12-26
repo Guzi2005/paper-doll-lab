@@ -1,5 +1,6 @@
 // Keep the presentation and the parser separate. All three hat views
 // share the same pivot, anchors and pixels.
+import {pivotOf} from '../src/pose.js';
 const $=id=>document.getElementById(id);
 
 function frame(id,w,h){
@@ -20,15 +21,11 @@ export function wardrobe(print,id,tilt=0){
   const [cx,cy,s]=girl?[307,358,1.07]:[793,966,1.12];
   const raw=frame('original',476,704);
   centre(raw,cx,cy,s);
-  raw.drawImage(print.scan,0,0);
+  const {crop,full,dx,dy}=print.samples[piece];
+  raw.drawImage(crop,-dx,-dy);
 
-  // Same min-RGB rule as the controlled fixture, including nearby print.
   const a=frame('naive',476,704);
-  a.drawImage(raw.canvas,0,0);
-  const pixels=a.getImageData(0,0,476,704);
-  const d=pixels.data;
-  for(let i=0;i<d.length;i+=4)if(Math.min(d[i],d[i+1],d[i+2])>=185)d[i+3]=0;
-  a.putImageData(pixels,0,0);
+  centre(a,cx,cy,s);a.drawImage(full,-dx,-dy);
 
   const guided=frame('guided',476,704);
   centre(guided,cx,cy,s);print.draw(guided,piece,false);
@@ -45,8 +42,7 @@ export function fitting(print,angle){
     g.drawImage(print.wearer('beppo',{flat:id==='flat',tilt:angle}),0,0);
   }
   const g=frame('pins',480,516);
-  const [x,y,w,h]=print.cuts.hat.box;
-  const cx=x+w/2,cy=y+h/2;
+  const [cx,cy]=pivotOf(print.cuts.hat);
   g.translate(240,235);g.rotate(angle*Math.PI/180);g.scale(1.24,1.24);g.translate(-cx,-cy);
   print.draw(g,'hat',false);
   g.clip(print.cuts.hat.shape);
@@ -55,5 +51,29 @@ export function fitting(print,angle){
   g.strokeStyle='#0e4845';g.lineWidth=3;g.fillStyle='#fff4d0';
   for(const [a,b] of print.pins){
     g.beginPath();g.arc(a,b,6,0,Math.PI*2);g.fill();g.stroke();
+  }
+  pin(g,cx,cy);
+}
+
+function pin(g,x,y){
+  g.fillStyle='#ffd575';g.strokeStyle='#442824';g.lineWidth=2.4;
+  g.beginPath();g.arc(x,y,9,0,Math.PI*2);g.fill();g.stroke();
+  g.fillStyle='#442824';g.beginPath();g.arc(x,y,2.8,0,Math.PI*2);g.fill();
+}
+
+// The three views are real try-ons. The guide line follows the brim, while
+// the anchor is mapped from the source sheet into the same fitted position.
+export function turns(print){
+  const hat=print.cuts.hat;
+  const [x,y]=pivotOf(hat).map((v,i)=>v+hat.offset[i]+print.origin.beppo[i]);
+  for(const b of document.querySelectorAll('#turns button')){
+    const tilt=Number(b.dataset.angle),g=frame(b.querySelector('canvas').id,460,434);
+    centre(g,x,y+51,1.04);
+    g.drawImage(print.wearer('beppo',{tilt}),0,0);
+    g.translate(x,y);
+    g.save();g.rotate(tilt*Math.PI/180);g.setLineDash([6,5]);
+    g.lineWidth=2;g.strokeStyle='#ffdf99';
+    g.beginPath();g.moveTo(-164,0);g.lineTo(164,0);g.stroke();g.restore();
+    pin(g,0,0);
   }
 }

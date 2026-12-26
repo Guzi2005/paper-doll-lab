@@ -1,29 +1,54 @@
 ![Papier à Porter · 多莉站在中央，帽子、衣服和鞋子在两侧依次排开，下方是折扇、花束和玩具](docs/cover.jpg)
 
 <p align="center"><strong>Papier à Porter · 纸上裁衣</strong><br>
-从一张旧图版，剪出能穿戴、能转动的纸衣和帽子。<br>
-<em>Cut printed paper dolls, separate hat brims and try on outfits in the browser.</em></p>
+从旧图版剪下纸衣，沿帽檐分片，转动试戴，循着原图注读回每一件。<br>
+<em>Cut out paper dolls, pivot a hat around its brim and reconnect each piece to its printed caption.</em></p>
 
-<p align="center"><a href="#quick-start">本地试玩</a>　·　<a href="demo/italy.webp">查看意大利篇原图</a>　·　<a href="docs/workflow.md">图版清单与批处理</a>　·　<a href="#benchmark">复现实验</a></p>
+<p align="center"><a href="https://ww-wiki.fluorescentmice.fun/#/research/books/stickers/dolly/world?plate=italy">在线换装</a>　·　<a href="#pivot">转动帽檐</a>　·　<a href="#rembg">对照 rembg</a>　·　<a href="#captions">图注识别</a>　·　<a href="#quick-start">本地试玩</a></p>
 
-## 白袖子要留，肩上的白折耳要去
+[![W&W Wiki 正式站实测。多莉穿铃鼓装，贝波抱着吉他，红帽向右转 10°](docs/play.png)](https://ww-wiki.fluorescentmice.fun/#/research/books/stickers/dolly/world?plate=italy)
 
-![意大利篇铃鼓装的四组对照，依次是印刷图、单阈值去底、引导裁切和套装试穿](docs/comparison.png)
+在 [W&W Wiki 意大利篇](https://ww-wiki.fluorescentmice.fun/#/research/books/stickers/dolly/world?plate=italy)让多莉和贝波同时登场。点右上角头像切换衣橱，左右拖动帽子就能调整角度。上图截自正式站，贝波的红帽向右转了 10°。
 
-多莉的袖口、裙子和折耳都有大面积纸白。按颜色去底会掏空袖子，留下折耳的黑边。给出粗稿和两条折痕后，程序可以沿印刷线保住手指、铃鼓和交叉的鞋带，再按原图坐标把衣服穿回去。
+<a id="pivot"></a>
+## 钉住帽檐中点，转动整顶帽子
 
-## 一顶帽子，两层遮挡
+![贝波在相同位置试戴红帽，左转 20°、水平、右转 20°，金色锚点始终不动](docs/angles.png)
 
-![贝波红帽的三组对照，依次是整片覆盖、寻找帽檐切缝和分层试戴](docs/brim.png)
+金点是转轴，虚线标出角度。三张试戴图共用一张红帽、一道切缝和一个佩戴位置。点本地示例里的任一角度，或拖动 **Hat tilt**，看帽檐如何沿头发转动。
 
-左图把整顶帽子盖在贝波脸上。中图沿帽檐标出几个固定点，在点与点之间寻找印刷线。右图依次绘制完整帽子、人物和前片。前后两层共用旋转中心，转动帽子时仍能露出脸。
+![整片覆盖挡住脸，沿印刷线分出前片后，帽檐在额前，帽底藏到脑后](docs/brim.png)
 
-两组对照都取自 Grace G. Drayton 的《Dolly Dingle’s Trip Around the World》意大利篇。[示例程序](demo/print.js)从[原图](demo/italy.webp)裁出两位纸偶、铃鼓装、吉他和红帽。多莉的白头巾用[清单里的手修轮廓](demo/italy.js)，标记为 `locked`，再次运行时保留裁线、前片和佩戴位置。
+先画整顶帽子，再画贝波，最后只把前片盖回额前。浅色小点引导[切缝](src/brim.js)沿着墨线走。金色转轴在[图版清单](demo/italy.js)里单独记为 `pivot: [565, 1133]`，加上佩戴偏移后落在 `[263, 678]`。前后片共用[同一次旋转](src/pose.js)，调角度不用重新对齐。
+
+<a id="rembg"></a>
+## 留下白袖，剪掉白折耳
+
+![同一意大利图版的铃鼓装、吉他和红帽。每行从左到右为原稿、rembg U²-Net、rembg U²-Netp、纸上裁衣](docs/models.png)
+
+两款 [rembg](https://github.com/danielgatis/rembg) 模型都保住了交叉鞋带，却把白袖和举铃鼓的手一起抹掉了。吉他上的手指和袖口也出现了不同程度的透明。红帽上，U²-Net 和纸偶裁切都把邻片分开了，U²-Netp 还带进了右上角的吉他。
+
+每件取自同一张[扫描图](demo/italy.webp)，按外框向四边各留 18 像素。rembg 自动去底。纸偶流程还读取**人工轮廓初稿、折耳铰链和图注框**，用这些信息区分同样是白色的纸边与衣料。展示的遮罩保留原始透明度，未经手修。
+
+[13 个既有检查点](docs/points.json)里，U²-Net 通过 11 个，U²-Netp 通过 10 个，引导裁切通过 13 个。这些点原本就用于纸偶流程验收，只检查三件贴片的局部保留和排除情况，不能代表整图准确率。[看铃鼓装试穿](docs/comparison.png) · [复测与输入说明](docs/evidence.md)
+
+<a id="captions"></a>
+## 图注能读，也能找到它指的那件纸衣
+
+![图注原字、RapidOCR 机器识别、人工校订与对应纸片。吉他一行的识别稿漏了字母 I](docs/captions.png)
+
+[RapidOCR](https://github.com/RapidAI/RapidOCR) 从整页读到 26 行。程序按[文字位置](src/captions.js)将 16 行归到示例中六件贴片的人工图注框，标题和未收录物件等其余 10 行留待核对。裁切时，图注框还能阻止邻近文字粘上白袖。
+
+贝波的吉他是个好例子。识别稿留下了 `GUTAR.`，对照原字能看出漏了一个 `I`。打开 **Show detected lines** 可以逐行核对。校订文字单独保存，不改写[机器原稿](demo/lines.json)。
+
+[![正式站点选贝波的吉他，原字与释读在纸片旁同时出现](docs/reader.png)](https://ww-wiki.fluorescentmice.fun/#/research/books/stickers/dolly/world?plate=italy&piece=guitar&view=read)
+
+[打开原图版](https://ww-wiki.fluorescentmice.fun/#/research/books/stickers/dolly/world?plate=italy&piece=guitar&view=read)点吉他或旁边的图注，就能核对原字与释读。上图为站内阅读界面，自动识别与逐行校对的对照见本地示例。
 
 <a id="quick-start"></a>
 ## 本地试玩
 
-Node.js 20 或更高版本即可运行。图版在本地处理，无需模型、密钥或远程服务。
+Node.js 20 或更高版本即可运行。浏览器在本地裁切图版，直接读取已保存的 rembg 遮罩与 OCR 行坐标。只有[重新运行两款模型或 OCR](docs/evidence.md)才需要安装相应依赖。
 
 ```sh
 git clone https://github.com/Guzi2005/paper-doll-lab.git
@@ -31,7 +56,7 @@ cd paper-doll-lab
 npm start
 ```
 
-打开[本地试衣间](http://127.0.0.1:4173/)，在 **Wardrobe** 切换多莉和贝波。拖动 **Hat tilt** 转动红帽，用 **Save dressed PNG** 导出透明试穿图。
+打开[本地试衣间](http://127.0.0.1:4173/)，在 **Wardrobe** 切换多莉和贝波，用 **Save dressed PNG** 导出透明试穿图。多莉的白头巾沿用[手修轮廓](demo/italy.js)，标记为 `locked`，再次运行保留裁线、前片与佩戴位置。
 
 - **Bring a sheet** 读取自己的 PNG、JPEG 或 WebP 和 JSON 清单。[清单格式及示例](docs/workflow.md)
 - **Controlled experiment** 展开带有已知理想裁线的合成测试。在 **Flaps** 下开关 **Mask tabs**，检查折耳误入粗稿的情况。**Save sample sheet + JSON** 可下载一对能直接读回的样本。
@@ -103,6 +128,8 @@ npm run batch -- local/sheet.png local/sheet.json local/proposals.json
 - 轮廓评分参考 Cheng 等人的 [Boundary IoU](https://arxiv.org/abs/2103.16562)。这里固定用两次 3×3 腐蚀提取内部边界，便于比较同尺寸的样本。
 
 ## 素材与许可
+
+站内试穿和读图截图来自 W&W Wiki 的《环球旅行》意大利篇，插图作者为 Grace G. Drayton。
 
 [封面](demo/cover.js)以意大利篇的多莉为中心，两侧与下方的[纸片](demo/wardrobe.webp)选自 [W&W Wiki 收藏的《环球旅行》各篇](https://ww-wiki.fluorescentmice.fun/#/research/books/stickers/dolly/world)。[索引](demo/wardrobe.js)按篇名和纸片编号记录位置。鞋子一排中，苏格兰篇的两只鞋原本就能分别剪下，其余五双是为封面截取的局部。花叶底纹、纸边、剪刀与字样由浏览器绘制。
 

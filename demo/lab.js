@@ -1,12 +1,22 @@
 import {compare,raster} from '../src/review.js';
 import {proofFor,validate} from '../src/sheet.js';
 import {piece,gold,W,H,pins,paper,stocks} from './fixture.js';
-import {fitting,wardrobe} from './gallery.js';
+import {fitting,wardrobe,turns} from './gallery.js';
+import {labels} from './labels.js';
+import {comparisons} from './compare.js';
 import {preparePrint} from './print.js';
 
 export const print=await preparePrint();
 
 const $=id=>document.getElementById(id);
+export const comparison=await comparisons(print,$('models'));
+print.samples=comparison.samples;
+export const captions=await labels(print,$('labels'));
+$('more').onclick=()=>{
+  const open=$('labels').classList.toggle('all');
+  $('more').setAttribute('aria-expanded',String(open));
+  $('more').textContent=open?'Show three':'All six captions';
+};
 const pct=x=>(100*x).toFixed(1)+'%';
 const report=m=>'IoU '+pct(m.iou)+'  /  Edge '+pct(m.boundaryIoU);
 let custom,proposal,maskCanvas;
@@ -102,6 +112,13 @@ $('example').onclick=()=>{
   const {image,sheet}=fixture($('stock').selectedIndex,true);
   image.toBlob(blob=>save('sheet.png',blob));json('sheet.json',sheet);
 };
+turns(print);
+for(const b of document.querySelectorAll('#turns button')){
+  b.onclick=()=>{
+    $('look').value='beppo';
+    $('tilt').value=b.dataset.angle;tilt();
+  };
+}
 $('tilt').oninput=tilt;
 $('level').onclick=()=>{$('tilt').value=0;tilt()};
 $('look').onchange=()=>wardrobe(print,$('look').value,+$('tilt').value);

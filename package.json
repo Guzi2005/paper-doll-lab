@@ -9,6 +9,7 @@
     "test": "node --test tests/*.test.js",
     "start": "node tools/serve.js",
     "proof": "node tools/proof.js",
+    "baselines": "node tools/baselines.js",
     "batch": "node tools/batch.js"
   },
   "engines": {
