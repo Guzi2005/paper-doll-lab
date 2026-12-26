@@ -4,7 +4,7 @@
 
 ## 从演示取得完整样本
 
-打开 `npm start` 启动的本地页面，选择 **Save sample sheet + JSON**。下载的两个文件可以直接在 **Bring a sheet** 中读回。用自己的图版时，在扫描件上先标出大致范围和闭合轮廓。一个最小的清单如下，坐标只供说明。
+打开 `npm start` 启动的本地页面，展开 **Controlled experiment**，选择 **Save sample sheet + JSON**。下载的两个文件可以直接在 **Bring a sheet** 中读回。用自己的图版时，在扫描件上先标出大致范围和闭合轮廓。一个最小的清单如下，坐标只供说明。
 
 ```json
 {

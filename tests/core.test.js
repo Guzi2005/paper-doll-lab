@@ -81,3 +81,14 @@ test('rotated hat pins stay fixed and flat ridges follow a darker slit',()=>{
   assert.throws(()=>brimPath([[1,1],[1,2]]));
   assert.throws(()=>brimPath([[1,1]]));
 });
+
+test('diagonal ink contacts at a paper hinge do not open the main silhouette',()=>{
+  const w=56,mask=new Uint8Array(w*w);
+  for(let y=10;y<42;y++)mask.fill(1,y*w+9,y*w+39);
+  // A smaller loop shares one vertex with the large silhouette.
+  for(let y=4;y<10;y++)mask.fill(1,y*w+39,y*w+47);
+  const d=outline(mask,w,0,0,0);
+  assert.equal(d.split('M').length-1,2);
+  assert.match(d,/9 42/);
+  assert.match(d,/47 4/);
+});

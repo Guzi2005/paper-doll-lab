@@ -11,6 +11,17 @@ try{
   const errors=[];
   page.on('pageerror',e=>errors.push(e.message));
   await page.goto(server.url);
+  const report=await page.evaluate(async()=>{
+    const {print}=await import('/demo/lab.js');
+    const {cover}=await import('/demo/cover.js');
+    return {counts:print.proofs.map(p=>[p.id,p.metrics.iou]),jpeg:cover(print).toDataURL('image/jpeg',.94).split(',')[1]};
+  });
+  assert.equal(report.counts.length,6);
+  for(const [id,iou] of report.counts)assert.ok(iou>.94,id+' lost its outline');
+  await writeFile('docs/cover.jpg',Buffer.from(report.jpeg,'base64'));
+  await page.locator('#look').selectOption('beppo');
+  await page.locator('#look').selectOption('dolly');
+  await page.locator('#benchmark').evaluate(el=>el.open=true);
   const proof=await page.evaluate(async()=>{
     const {runProof}=await import('/demo/lab.js');
     return [0,1,2,3].map(stock=>({...runProof(stock),firstPass:runProof(stock,true,true)?.result,
@@ -27,7 +38,7 @@ try{
   }
   assert.ok(proof[3].result.iou>proof[3].noFold.iou);
   await page.locator('#reset').click();
-  for(const [id,name] of [['comparison','comparison'],['fitting','brim']])
+  for(const [id,name] of [['wardrobe','comparison'],['fitting','brim']])
     await page.locator('#'+id).screenshot({path:'docs/'+name+'.png'});
   const sample=await page.evaluate(async()=>{
     const {piece,paper,pins}=await import('/demo/fixture.js');

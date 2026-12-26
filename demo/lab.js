@@ -1,7 +1,10 @@
 import {compare,raster} from '../src/review.js';
 import {proofFor,validate} from '../src/sheet.js';
 import {piece,gold,W,H,pins,paper,stocks} from './fixture.js';
-import {fitting} from './hat.js';
+import {fitting,wardrobe} from './gallery.js';
+import {preparePrint} from './print.js';
+
+export const print=await preparePrint();
 
 const $=id=>document.getElementById(id);
 const pct=x=>(100*x).toFixed(1)+'%';
@@ -85,7 +88,8 @@ function draw(legacy=false){
   }catch(e){message(e.message,true)}
 }
 function tilt(){
-  $('tiltOut').value=$('tilt').value+'°';fitting(+$('tilt').value);
+  $('tiltOut').value=$('tilt').value+'°';fitting(print,+$('tilt').value);
+  if($('look').value==='beppo')wardrobe(print,'beppo',+$('tilt').value);
 }
 function save(name,blob){
   const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;a.click();
@@ -99,12 +103,20 @@ $('example').onclick=()=>{
   image.toBlob(blob=>save('sheet.png',blob));json('sheet.json',sheet);
 };
 $('tilt').oninput=tilt;
+$('level').onclick=()=>{$('tilt').value=0;tilt()};
+$('look').onchange=()=>wardrobe(print,$('look').value,+$('tilt').value);
+$('wear').onclick=()=>{
+  const id=$('look').value;
+  print.wearer(id,{tilt:id==='beppo'?+$('tilt').value:0}).toBlob(blob=>save(id+'.png',blob));
+};
+wardrobe(print,'dolly');
+tilt();
 for(const id of ['stock','flaps','ink','gap','choose'])$(id).oninput=()=>draw();
 function reset(){
   custom=null;
   $('choose').hidden=true;$('stock').disabled=$('flaps').disabled=false;
   $('stock').selectedIndex=0;$('flaps').checked=true;$('ink').value=29;$('gap').value=2;
-  $('tilt').value=-9;tilt();draw();$('message').textContent='';
+  draw();$('message').textContent='';
 }
 $('reset').onclick=reset;
 $('load').onclick=async()=>{
@@ -121,7 +133,7 @@ $('load').onclick=async()=>{
     $('choose').replaceChildren(...sheet.pieces.map(p=>new Option(p.id,p.id)));
     $('choose').hidden=false;$('stock').disabled=$('flaps').disabled=true;
     $('message').textContent=sheet.pieces.length+' pieces loaded.';
-    draw();$('comparison').scrollIntoView();
+    $('benchmark').open=true;draw();$('comparison').scrollIntoView();
   }catch(e){$('message').textContent=e.message}
 };
 reset();

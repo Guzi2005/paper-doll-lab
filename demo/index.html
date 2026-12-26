@@ -6,9 +6,41 @@
 <link rel="stylesheet" href="/demo/lab.css">
 <body>
 <main>
+<header>
+<div><div class="kicker">DOLLY DINGLE &nbsp; / &nbsp; ITALY &nbsp; · &nbsp; 1917</div><h1>Paper Doll <em>Lab</em></h1></div>
+<p>Grace G. Drayton<br>From the printed sheet to the fitting room</p>
+</header>
+<div class="controls">
+<label>Wardrobe <select id="look"><option value="dolly">Dolly · Tambourine</option><option value="beppo">Beppo · Guitar</option></select></label>
+<a href="/demo/italy.webp" target="_blank" rel="noopener">See original plate ↗</a>
+<button id="wear">Save dressed PNG</button>
+<a href="#own">Open local files</a>
+</div>
+<section id="wardrobe" class="gallery" aria-label="From sheet to outfit">
+<figure><figcaption><b>01</b> Printed sheet</figcaption><canvas id="original"></canvas></figure>
+<figure><figcaption><b>02</b> Colour key</figcaption><canvas id="naive"></canvas></figure>
+<figure><figcaption><b>03</b> Guided cut</figcaption><canvas id="guided"></canvas></figure>
+<figure><figcaption><b>04</b> Fitted outfit</figcaption><canvas id="worn"></canvas></figure>
+</section>
+<section id="fitting" class="gallery" aria-label="Hat layering">
+<figure><figcaption><b>01</b> Flat overlay</figcaption><canvas id="flat"></canvas></figure>
+<figure><figcaption><b>02</b> Slit and pins</figcaption><canvas id="pins"></canvas></figure>
+<figure><figcaption><b>03</b> Split brim</figcaption><canvas id="split"></canvas></figure>
+</section>
+<div class="controls">
+<label>Hat tilt <input type="range" id="tilt" min="-24" max="24" value="-5"><output id="tiltOut"></output></label>
+<button id="level">Level hat</button>
+</div>
+<section id="own">
+<div class="kicker">LOCAL FILES &nbsp; / &nbsp; Nº 03</div><h2>Bring a <em>sheet</em></h2>
+<p>Choose a scan and its matching JSON manifest. Everything stays in this tab. Export a proposal for review or save an individual PNG. Reset to restore the sample.</p>
+<div class="controls">
+<label>Scan <input type="file" id="file" accept="image/png,image/webp,image/jpeg"></label>
+<label>Manifest <input type="file" id="manifest" accept=".json"></label>
+<button id="load">Open sheet</button><select id="choose" aria-label="Piece" hidden></select></div>
+<p id="message" role="alert"></p></section>
+<details id="benchmark"><summary>Controlled experiment · synthetic paper</summary>
 <section id="comparison">
-<header><div><div class="kicker">THE CUTTING ROOM &nbsp; / &nbsp; Nº 01</div><h1>Paper Doll <em>Lab</em></h1></div>
-<p>Keep the paper inside the dress.<br>Lose the paper outside the line.</p></header>
 <div class="controls">
 <label>Paper <select id="stock"><option>Ivory</option><option>Foxed</option><option>Faded</option><option>Flaps</option></select></label>
 <label>Ink <input type="range" id="ink" min="12" max="75" value="29"><output id="inkOut">29</output></label>
@@ -26,24 +58,7 @@
 </section>
 <div class="exports"><button id="json">Save proposal</button><button id="png">Save transparent PNG</button>
 <button id="example">Save sample sheet + JSON</button></div>
-<section id="fitting">
-<div><div class="kicker">THE FITTING ROOM &nbsp; / &nbsp; Nº 02</div>
-<h2>One hat, <em>two layers</em></h2>
-<p>Mark the slit in print coordinates. Follow the ink between pins. Paint the back, the head, then the front.</p>
-<label>Tilt <input type="range" id="tilt" min="-25" max="25" value="-9"><output id="tiltOut"></output></label>
-</div>
-<figure><figcaption>01 &nbsp; Flat overlay</figcaption><canvas id="flat"></canvas></figure>
-<figure><figcaption>02 &nbsp; Slit and pins</figcaption><canvas id="pins"></canvas></figure>
-<figure><figcaption>03 &nbsp; Split brim</figcaption><canvas id="split"></canvas></figure>
-</section>
-<section id="own">
-<div class="kicker">LOCAL FILES &nbsp; / &nbsp; Nº 03</div><h2>Bring a <em>sheet</em></h2>
-<p>Choose a scan and its matching JSON manifest. Everything stays in this tab. Export a proposal for review or save an individual PNG. Reset to restore the sample.</p>
-<div class="controls">
-<label>Scan <input type="file" id="file" accept="image/png,image/webp,image/jpeg"></label>
-<label>Manifest <input type="file" id="manifest" accept=".json"></label>
-<button id="load">Open sheet</button><select id="choose" aria-label="Piece" hidden></select></div>
-<p id="message" role="alert"></p></section>
+</details>
 </main>
 <script type="module" src="/demo/lab.js"></script>
 </body>

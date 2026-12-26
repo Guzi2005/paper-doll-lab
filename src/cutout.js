@@ -193,22 +193,28 @@ function curve(points,smooth,tolerance,inset){
 }
 
 export function outline(mask,w,dx,dy,smooth=2,inset=0){
-  const a=mask.slice(),edges=new Map(),loops=[];
-  for(let i=w;i<a.length-w;i++){
-    if(!a[i]&&a[i+1]&&a[i+w]&&!a[i+w+1])a[i]=1;
-    if(a[i]&&!a[i+1]&&!a[i+w]&&a[i+w+1])a[i+1]=1;
+  const edges=new Map(),loops=[];
+  // At a diagonal contact there are two outgoing edges. Retain both,
+  // taking the clockwise turn to stay on the same patch of printed ink.
+  function edge(i,j){
+    if(edges.has(i))edges.get(i).push(j);
+    else edges.set(i,[j]);
   }
-  for(let i=w;i<a.length-w;i++)if(a[i]){
-    if(!a[i-w])edges.set(i,i+1);
-    if(!a[i+1])edges.set(i+1,i+1+w);
-    if(!a[i+w])edges.set(i+w+1,i+w);
-    if(!a[i-1])edges.set(i+w,i);
+  for(let i=w;i<mask.length-w;i++)if(mask[i]){
+    if(!mask[i-w])edge(i,i+1);
+    if(!mask[i+1])edge(i+1,i+1+w);
+    if(!mask[i+w])edge(i+w+1,i+w);
+    if(!mask[i-1])edge(i+w,i);
   }
   while(edges.size){
     const first=edges.keys().next().value,xy=[];
-    let k=first,area=0;
+    let k=first,area=0,incoming=0;
     while(edges.has(k)){
-      const to=edges.get(k);edges.delete(k);
+      const next=edges.get(k);
+      const right=Math.abs(incoming)===1?incoming*w:-incoming/w;
+      const to=next.length>1&&next[0]===k+right?next.shift():next.pop();
+      if(!next.length)edges.delete(k);
+      incoming=to-k;
       area+=(k%w+to%w)*Math.trunc((to-k)/w);
       xy.push([dx+k%w,dy+Math.floor(k/w)]);
       k=to;if(k===first)break;
