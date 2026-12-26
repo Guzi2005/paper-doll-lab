@@ -1,0 +1,165 @@
+{
+  "chromium": "160.0.8195.19",
+  "proof": [
+    {
+      "stock": "Ivory-1",
+      "baseline": {
+        "iou": 0.6420001340572424,
+        "boundaryIoU": 0.18887192212254247,
+        "lost": 12849,
+        "added": 3174,
+        "kept": 28734
+      },
+      "reference": {
+        "iou": 0.9316885339418141,
+        "boundaryIoU": 0.22489196197061365,
+        "lost": 2385,
+        "added": 489,
+        "kept": 39198
+      },
+      "result": {
+        "iou": 0.9766757622493771,
+        "boundaryIoU": 0.5826163688506508,
+        "lost": 421,
+        "added": 562,
+        "kept": 41162
+      },
+      "status": "review",
+      "failed": [],
+      "firstPass": {
+        "iou": 0.9278589757893563,
+        "boundaryIoU": 0.2678018575851393,
+        "lost": 1,
+        "added": 3232,
+        "kept": 41582
+      },
+      "noFold": {
+        "iou": 0.9781672816728167,
+        "boundaryIoU": 0.6062210456651225,
+        "lost": 230,
+        "added": 693,
+        "kept": 41353
+      }
+    },
+    {
+      "stock": "Foxed-1",
+      "baseline": {
+        "iou": 0.38411047537564835,
+        "boundaryIoU": 0.08253997596820409,
+        "lost": 12850,
+        "added": 33221,
+        "kept": 28733
+      },
+      "reference": {
+        "iou": 0.9316885339418141,
+        "boundaryIoU": 0.22489196197061365,
+        "lost": 2385,
+        "added": 489,
+        "kept": 39198
+      },
+      "result": {
+        "iou": 0.9763639383943615,
+        "boundaryIoU": 0.5818462216347213,
+        "lost": 440,
+        "added": 556,
+        "kept": 41143
+      },
+      "status": "review",
+      "failed": [],
+      "firstPass": {
+        "iou": 0.9277570781553289,
+        "boundaryIoU": 0.26618983181906053,
+        "lost": 0,
+        "added": 3238,
+        "kept": 41583
+      },
+      "noFold": {
+        "iou": 0.9770076877587226,
+        "boundaryIoU": 0.5970735968552086,
+        "lost": 280,
+        "added": 692,
+        "kept": 41303
+      }
+    },
+    {
+      "stock": "Faded-1",
+      "baseline": {
+        "iou": 0.5338906304423546,
+        "boundaryIoU": 0.16616754971972664,
+        "lost": 18591,
+        "added": 1482,
+        "kept": 22992
+      },
+      "reference": {
+        "iou": 0.9316885339418141,
+        "boundaryIoU": 0.22489196197061365,
+        "lost": 2385,
+        "added": 489,
+        "kept": 39198
+      },
+      "result": {
+        "iou": 0.9725068673115967,
+        "boundaryIoU": 0.56267775103916,
+        "lost": 869,
+        "added": 282,
+        "kept": 40714
+      },
+      "status": "review",
+      "failed": [],
+      "firstPass": {
+        "iou": 0.9634951906362267,
+        "boundaryIoU": 0.3834037648866692,
+        "lost": 13,
+        "added": 1562,
+        "kept": 41570
+      },
+      "noFold": {
+        "iou": 0.9749946417089377,
+        "boundaryIoU": 0.5949063996517197,
+        "lost": 642,
+        "added": 408,
+        "kept": 40941
+      }
+    },
+    {
+      "stock": "Flaps-1",
+      "baseline": {
+        "iou": 0.6420001340572424,
+        "boundaryIoU": 0.18887192212254247,
+        "lost": 12849,
+        "added": 3174,
+        "kept": 28734
+      },
+      "reference": {
+        "iou": 0.8913717765853879,
+        "boundaryIoU": 0.210178772749235,
+        "lost": 2212,
+        "added": 2586,
+        "kept": 39371
+      },
+      "result": {
+        "iou": 0.9781918171905372,
+        "boundaryIoU": 0.6031284916201117,
+        "lost": 317,
+        "added": 603,
+        "kept": 41266
+      },
+      "status": "review",
+      "failed": [],
+      "firstPass": {
+        "iou": 0.9274657625908909,
+        "boundaryIoU": 0.2631578947368421,
+        "lost": 1,
+        "added": 3251,
+        "kept": 41582
+      },
+      "noFold": {
+        "iou": 0.9443861010912744,
+        "boundaryIoU": 0.5503092783505155,
+        "lost": 217,
+        "added": 2219,
+        "kept": 41366
+      }
+    }
+  ]
+}

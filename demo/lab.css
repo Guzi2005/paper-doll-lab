@@ -1,0 +1,37 @@
+*{box-sizing:border-box}
+:root{--paper:#faf4e6;--ink:#143f40;--rust:#aa432b;--line:#cbbfa8}
+body{background:var(--paper);color:var(--ink);margin:0;font:15px/1.5 system-ui,sans-serif}
+main{max-width:1300px;margin:auto;padding:0 3vw 60px}
+section{padding:28px 0 20px}
+#comparison,#fitting{padding-inline:24px;margin-inline:-24px;background:var(--paper)}
+@media(max-width:800px){#comparison,#fitting{padding-inline:0;margin-inline:0}}
+header,.controls,label,.exports,#status{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,.controls,#status{justify-content:space-between}
+header{align-items:flex-end;padding:4px 0 18px;border-bottom:2px solid}
+.kicker,footer,b,#status,output{font:600 12px/1.5 'Courier New',monospace;letter-spacing:.06em}
+.kicker,b,em,output{color:var(--rust)}
+h1,h2,p{margin:0}
+h1,h2{font:normal clamp(42px,5.6vw,74px)/1.08 Georgia,serif;letter-spacing:-.05em}
+h2{font-size:38px;margin:6px 0 17px}
+header p{font:italic 20px/1.4 Georgia;text-align:right;margin-bottom:5px}
+.controls{padding:15px 0;border-bottom:1px solid var(--line)}
+select,button{border:1px solid var(--line);color:inherit;background:none;padding:7px 15px;font:inherit;cursor:pointer;border-radius:3px}
+button:hover,.exports button:first-child{background:var(--ink);color:var(--paper)}
+input{max-width:100%;accent-color:var(--rust)}
+input[type=range]{width:clamp(80px,11vw,145px)}
+.strip,#fitting{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+figure{margin:0}
+figcaption{font:22px Georgia,serif;margin:18px 0 12px}
+b{margin-right:8px}
+canvas{display:block;width:100%;aspect-ratio:324/402;object-fit:contain;background:#204949}
+#scan{background:#efe6d6;outline:1px solid var(--line)}
+footer{letter-spacing:0;padding:10px 0}
+#status{padding:13px 0;border-block:1px solid var(--line)}
+#status.bad,#message{color:var(--rust)}
+#fitting{align-items:center;grid-template-columns:1.25fr repeat(3,minmax(0,1fr))}
+#fitting canvas{aspect-ratio:1}
+#fitting figcaption{font-size:18px;margin-top:0}
+#fitting p,#own p{margin:7px 0 17px;max-width:770px}
+#own{border-top:1px solid var(--line)}
+@media(max-width:900px){.strip,#fitting{grid-template-columns:repeat(2,minmax(0,1fr))}header p{text-align:left}.controls{justify-content:start}}
+@media(max-width:490px){.strip,#fitting{grid-template-columns:minmax(0,1fr)}main{padding:0 6vw}label{max-width:100%;gap:6px}}

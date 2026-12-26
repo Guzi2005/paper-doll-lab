@@ -1,0 +1,20 @@
+{
+  "name": "paper-doll-lab",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Guided cutouts, fold-aware masks and fit proofs for printed paper dolls",
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "start": "node tools/serve.js",
+    "proof": "node tools/proof.js",
+    "batch": "node tools/batch.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "playwright": "1.65.2"
+  }
+}

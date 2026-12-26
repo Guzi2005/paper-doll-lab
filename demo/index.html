@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Paper Doll Lab · Cut &amp; fit</title>
+<link rel="stylesheet" href="/demo/lab.css">
+<body>
+<main>
+<section id="comparison">
+<header><div><div class="kicker">THE CUTTING ROOM &nbsp; / &nbsp; Nº 01</div><h1>Paper Doll <em>Lab</em></h1></div>
+<p>Keep the paper inside the dress.<br>Lose the paper outside the line.</p></header>
+<div class="controls">
+<label>Paper <select id="stock"><option>Ivory</option><option>Foxed</option><option>Faded</option><option>Flaps</option></select></label>
+<label>Ink <input type="range" id="ink" min="12" max="75" value="29"><output id="inkOut">29</output></label>
+<label>Gap <input type="range" id="gap" min="0" max="5" value="2"><output id="gapOut">2</output></label>
+<label><input type="checkbox" id="flaps" checked> Mask tabs</label>
+<button id="reset">Reset</button>
+</div>
+<div class="strip">
+<figure><figcaption><b>01</b> Printed sheet</figcaption><canvas id="scan"></canvas><footer id="source">Synthetic print</footer></figure>
+<figure><figcaption><b>02</b> Colour key</figcaption><canvas id="key"></canvas><footer id="baseline"></footer></figure>
+<figure><figcaption><b>03</b> Rough guide</figcaption><canvas id="guide"></canvas><footer id="reference"></footer></figure>
+<figure><figcaption><b>04</b> Guided cut</figcaption><canvas id="cut"></canvas><footer id="result"></footer></figure>
+</div>
+<div id="status" role="status"></div>
+</section>
+<div class="exports"><button id="json">Save proposal</button><button id="png">Save transparent PNG</button>
+<button id="example">Save sample sheet + JSON</button></div>
+<section id="fitting">
+<div><div class="kicker">THE FITTING ROOM &nbsp; / &nbsp; Nº 02</div>
+<h2>One hat, <em>two layers</em></h2>
+<p>Mark the slit in print coordinates. Follow the ink between pins. Paint the back, the head, then the front.</p>
+<label>Tilt <input type="range" id="tilt" min="-25" max="25" value="-9"><output id="tiltOut"></output></label>
+</div>
+<figure><figcaption>01 &nbsp; Flat overlay</figcaption><canvas id="flat"></canvas></figure>
+<figure><figcaption>02 &nbsp; Slit and pins</figcaption><canvas id="pins"></canvas></figure>
+<figure><figcaption>03 &nbsp; Split brim</figcaption><canvas id="split"></canvas></figure>
+</section>
+<section id="own">
+<div class="kicker">LOCAL FILES &nbsp; / &nbsp; Nº 03</div><h2>Bring a <em>sheet</em></h2>
+<p>Choose a scan and its matching JSON manifest. Everything stays in this tab. Export a proposal for review or save an individual PNG. Reset to restore the sample.</p>
+<div class="controls">
+<label>Scan <input type="file" id="file" accept="image/png,image/webp,image/jpeg"></label>
+<label>Manifest <input type="file" id="manifest" accept=".json"></label>
+<button id="load">Open sheet</button><select id="choose" aria-label="Piece" hidden></select></div>
+<p id="message" role="alert"></p></section>
+</main>
+<script type="module" src="/demo/lab.js"></script>
+</body>
+</html>

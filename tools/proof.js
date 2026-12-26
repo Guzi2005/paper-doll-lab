@@ -1,0 +1,57 @@
+import {chromium} from 'playwright';
+import {writeFile} from 'node:fs/promises';
+import assert from 'node:assert/strict';
+import {serve} from './serve.js';
+
+const server=await serve();
+let browser;
+try{
+  browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||undefined});
+  const page=await browser.newPage({viewport:{width:1260,height:980}});
+  const errors=[];
+  page.on('pageerror',e=>errors.push(e.message));
+  await page.goto(server.url);
+  const proof=await page.evaluate(async()=>{
+    const {runProof}=await import('/demo/lab.js');
+    return [0,1,2,3].map(stock=>({...runProof(stock),firstPass:runProof(stock,true,true)?.result,
+      noFold:runProof(stock,false)?.result}));
+  });
+  console.table(proof.map(row=>({stock:row.stock,pins:row.failed?.length,status:row.status,
+    key:row.baseline?.iou,rough:row.reference?.iou,unmasked:row.noFold?.iou,
+    guided:row.result?.iou,edge:row.result?.boundaryIoU})));
+  assert.deepEqual(errors,[]);
+  for(const row of proof){
+    assert.equal(row.status,'review');
+    assert.equal(row.failed.length,0);
+    assert.ok(row.result.iou>row.reference.iou&&row.result.boundaryIoU>row.reference.boundaryIoU);
+  }
+  assert.ok(proof[3].result.iou>proof[3].noFold.iou);
+  await page.locator('#reset').click();
+  for(const [id,name] of [['comparison','comparison'],['fitting','brim']])
+    await page.locator('#'+id).screenshot({path:'docs/'+name+'.png'});
+  const sample=await page.evaluate(async()=>{
+    const {piece,paper,pins}=await import('/demo/fixture.js');
+    const {batch,proofFor,merge}=await import('/src/sheet.js');
+    const canvas=paper(1);
+    const item={...piece,review:{pins}};
+    const manifest={version:1,scan:'local',baseScan:'local',width:canvas.width,height:canvas.height,pieces:[item],base:[item]};
+    const [first]=batch(canvas,manifest);
+    const [again]=batch(canvas,merge(manifest,first));
+    const window={...piece,holes:['M159 221L170 221L170 239L159 239Z'],review:{pins:[[162,232,0]]}};
+    const open={...manifest,pieces:[window],base:[window]};
+    const hood=proofFor(canvas,open,item.id);
+    const fail=proofFor(canvas,{...manifest,pieces:[{...piece,review:{pins:[[162,230,0]]}}]},item.id);
+    return {manifest,image:canvas.toDataURL().split(',')[1],checks:[first.status,again.status,hood.status,fail.status]};
+  });
+  assert.deepEqual(sample.checks,['review','locked','review','blocked']);
+  await page.locator('#file').setInputFiles({name:'sheet.png',mimeType:'image/png',buffer:Buffer.from(sample.image,'base64')});
+  await page.locator('#manifest').setInputFiles({name:'sheet.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(sample.manifest))});
+  await page.locator('#load').click();
+  await page.locator('#choose').waitFor({timeout:5000});
+  assert.equal(await page.locator('#png').isEnabled(),true);
+  assert.deepEqual(errors,[]);
+  await writeFile('docs/results.json',JSON.stringify({chromium:browser.version(),proof},null,2)+'\n');
+}finally{
+  await browser?.close();
+  server.close();
+}
