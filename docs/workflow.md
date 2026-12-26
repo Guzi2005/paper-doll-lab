@@ -91,3 +91,15 @@ const front = brimPath([[80,90],[150,67],[220,90]], 0, light);
 5. 把核准为机器基线的结果逐件归档，人工精修件保持 `locked`。不要把用户图像或候选记录提交到公开仓库。默认忽略 `local/`。
 
 `batch` 按清单顺序逐件执行，个别贴片失败不会中断其他贴片。浏览器示例为每页 500 件、单件 600 万像素及单张 2400 万像素设置了上限。更大的扫描件建议分区并保留分区原点。
+
+## 批量裁切
+
+安装 Playwright 和 Chromium 后，传入扫描图、清单和一个新的输出路径。
+
+```sh
+npm ci
+npx playwright install chromium
+npm run batch -- local/sheet.png local/sheet.json local/proposals.json
+```
+
+已有同名输出时，命令会停止。可用 `CHROMIUM_PATH` 指定本机 Chromium。

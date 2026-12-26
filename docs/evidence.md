@@ -2,11 +2,13 @@
 
 [返回首页](../README.md) · [图版](../demo/italy.webp) · [裁线与佩戴位置](../demo/italy.js)
 
-## 哪些是实测画面
+## 演示来源
 
-[双人试穿](play.png)和[图注气泡](reader.png)是 W&W Wiki 公开界面的浏览器截图。试穿时给多莉穿意大利装，加入贝波，依次穿上吉他与红帽，再把红帽向右转两次，每次 5°。读图时点选吉他。截图只保留游戏窗口或读图局部。
+[换装](play.gif)录自 [W&W Wiki 意大利篇](https://ww-wiki.fluorescentmice.fun/#/research/books/stickers/dolly/world?plate=italy)。两位纸偶同场，依次拖放铃鼓装、吉他和红帽。左右拖动帽子可调节角度。[读图界面](reader.png)点选了吉他。
 
-[三角度试戴](angles.png)、[帽檐分层](brim.png)、[模型对比](models.png)和[图注对读](captions.png)来自本地示例。`npm run proof` 运行浏览器、检查交互和裁切结果并重新截图。它使用仓库自带的遮罩和识别稿，不连接 Wiki，不下载模型，也不覆盖正式站截图。
+[帽檐动图](pivot.gif)用本地试衣间的 [fitting](../demo/gallery.js) 逐帧渲染，角度从 −20° 变化到 +20° 再转回。网页和动图共用同一套裁线与佩戴位置。
+
+`npm run proof` 使用已保存的遮罩和识别稿，生成[封面](cover.jpg)、[试穿](comparison.png)、[帽檐](brim.png)、[三角度试戴](angles.png)、[模型对比](models.png)和[图注](captions.png)静态图。运行时无需连接 Wiki，也不会覆盖 GIF。
 
 ```sh
 npm ci
