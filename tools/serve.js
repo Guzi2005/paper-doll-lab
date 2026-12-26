@@ -20,5 +20,5 @@ export async function serve(port=0){
   return {url:'http://'+host+':'+server.address().port,close:()=>server.close()};
 }
 if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
-  console.log('Paper Doll Lab · '+(await serve(Number(process.env.PORT||4173))).url);
+  console.log('Papier à Porter · '+(await serve(Number(process.env.PORT||4173))).url);
 }

@@ -14,10 +14,37 @@ try{
   const report=await page.evaluate(async()=>{
     const {print}=await import('/demo/lab.js');
     const {cover}=await import('/demo/cover.js');
-    return {counts:print.proofs.map(p=>[p.id,p.metrics.iou]),jpeg:cover(print).toDataURL('image/jpeg',.94).split(',')[1]};
+    const counts=print.proofs.map(p=>[p.id,p.status,p.metrics?.iou]);
+    // Compare both passes with the approved geometry, including the wearing offset.
+    const {pieces}=await import('/demo/italy.js');
+    const scarf=pieces.find(p=>p.id==='scarf');
+    for(const front of [false,true]){
+      const mask=reference=>{
+        const c=document.createElement('canvas');
+        c.width=450;c.height=360;
+        const ctx=c.getContext('2d');
+        ctx.translate(-515,3);
+        if(reference){
+          ctx.translate(...scarf.offset);
+          if(front)ctx.clip(new Path2D(scarf.front));
+          ctx.clip(new Path2D(scarf.path),'evenodd');
+          ctx.drawImage(print.scan,0,0);
+        }else print.draw(ctx,'scarf',true,front);
+        return ctx.getImageData(0,0,c.width,c.height).data;
+      };
+      const gold=mask(true),actual=mask(false);
+      if(!gold.some(v=>v)||gold.some((v,i)=>v!==actual[i]))throw Error('Approved scarf changed');
+    }
+    const banner=await cover(print);
+    return {counts,jpeg:banner.toDataURL('image/jpeg',.92).split(',')[1]};
   });
   assert.equal(report.counts.length,6);
-  for(const [id,iou] of report.counts)assert.ok(iou>.94,id+' lost its outline');
+  assert.deepEqual(report.counts.filter(([,state])=>state==='locked').map(([id])=>id),['scarf']);
+  for(const [id,state,iou] of report.counts){
+    if(id==='scarf')continue;
+    assert.equal(state,'review');
+    assert.ok(iou>.94,id+' lost its outline');
+  }
   await writeFile('docs/cover.jpg',Buffer.from(report.jpeg,'base64'));
   await page.locator('#look').selectOption('beppo');
   await page.locator('#look').selectOption('dolly');

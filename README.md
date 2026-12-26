@@ -1,6 +1,6 @@
-![Paper Doll Lab — 多莉摇着铃鼓，贝波戴着红帽弹吉他](docs/cover.jpg)
+![Papier à Porter · 多莉站在中央，帽子、衣服和鞋子在两侧依次排开，下方是折扇、花束和玩具](docs/cover.jpg)
 
-<p align="center"><strong>Paper Doll Lab · 纸偶裁切实验室</strong><br>
+<p align="center"><strong>Papier à Porter · 纸上裁衣</strong><br>
 从一张旧图版，剪出能穿戴、能转动的纸衣和帽子。<br>
 <em>Cut printed paper dolls, separate hat brims and try on outfits in the browser.</em></p>
 
@@ -18,7 +18,7 @@
 
 左图把整顶帽子盖在贝波脸上。中图沿帽檐标出几个固定点，在点与点之间寻找印刷线。右图依次绘制完整帽子、人物和前片。前后两层共用旋转中心，转动帽子时仍能露出脸。
 
-这两组图和封面里的纸偶都来自 Grace G. Drayton 的《Dolly Dingle’s Trip Around the World》意大利篇。[示例程序](demo/print.js)在浏览器中读取[原图](demo/italy.webp)和[六件贴片的轮廓初稿](demo/italy.js)，重新裁切后试穿。封面的纸边、投影和文字只用于排版。
+两组对照都取自 Grace G. Drayton 的《Dolly Dingle’s Trip Around the World》意大利篇。[示例程序](demo/print.js)从[原图](demo/italy.webp)裁出两位纸偶、铃鼓装、吉他和红帽。多莉的白头巾用[清单里的手修轮廓](demo/italy.js)，标记为 `locked`，再次运行时保留裁线、前片和佩戴位置。
 
 <a id="quick-start"></a>
 ## 本地试玩
@@ -31,7 +31,7 @@ cd paper-doll-lab
 npm start
 ```
 
-打开 [本地实验室](http://127.0.0.1:4173/)，在 **Wardrobe** 切换多莉和贝波。拖动 **Hat tilt** 转动红帽，用 **Save dressed PNG** 导出透明试穿图。
+打开[本地试衣间](http://127.0.0.1:4173/)，在 **Wardrobe** 切换多莉和贝波。拖动 **Hat tilt** 转动红帽，用 **Save dressed PNG** 导出透明试穿图。
 
 - **Bring a sheet** 读取自己的 PNG、JPEG 或 WebP 和 JSON 清单。[清单格式及示例](docs/workflow.md)
 - **Controlled experiment** 展开带有已知理想裁线的合成测试。在 **Flaps** 下开关 **Mask tabs**，检查折耳误入粗稿的情况。**Save sample sheet + JSON** 可下载一对能直接读回的样本。
@@ -103,5 +103,7 @@ npm run batch -- local/sheet.png local/sheet.json local/proposals.json
 - 轮廓评分参考 Cheng 等人的 [Boundary IoU](https://arxiv.org/abs/2103.16562)。这里固定用两次 3×3 腐蚀提取内部边界，便于比较同尺寸的样本。
 
 ## 素材与许可
+
+[封面](demo/cover.js)以意大利篇的多莉为中心，两侧与下方的[纸片](demo/wardrobe.webp)选自 [W&W Wiki 收藏的《环球旅行》各篇](https://ww-wiki.fluorescentmice.fun/#/research/books/stickers/dolly/world)。[索引](demo/wardrobe.js)按篇名和纸片编号记录位置。鞋子一排中，苏格兰篇的两只鞋原本就能分别剪下，其余五双是为封面截取的局部。花叶底纹、纸边、剪刀与字样由浏览器绘制。
 
 [MIT](LICENSE) 许可适用于程序与自绘测试纸样。意大利篇图版由项目提供者供稿，原画为 Grace G. Drayton 所绘，出自 1917 年的环球旅行系列。可对照 [Dover 1978 年选本](https://openlibrary.org/books/OL15240149M/Dolly_Dingle_paper_dolls)第 8 图及[选本序言](https://www.scribd.com/document/787528359/Dolly-Dingle-paper-dolls-full-color-reproductions-of-30-Drayton-Grace-G-Grace-Gebbie-Margaret-Woodbury-Strong-1978-New-York-Dover-9)。图版与示例中引用的原画单独署名，未随代码重新授权。

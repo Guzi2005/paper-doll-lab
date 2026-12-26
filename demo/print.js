@@ -7,8 +7,7 @@ export function surface(w,h){
   c.width=w;c.height=h;return c;
 }
 
-// Only the scan, guides, seam pins and wearing offsets are stored.
-// Every visible cutout is generated locally on startup.
+// Trace the guides on startup. Keep the editor's approved headscarf intact.
 export async function preparePrint(){
   const image=new Image();
   image.src=new URL('./italy.webp',import.meta.url).href;
@@ -26,9 +25,10 @@ export async function preparePrint(){
   const proofs=batch(scan,sheet,{band:2,smooth:3});
   const cuts={};
   for(const [i,proof] of proofs.entries()){
-    if(proof.status!=='review')throw Error(proof.id+' '+(proof.reason||proof.status+' '+JSON.stringify(proof.failed)));
     const p=pieces[i];
-    cuts[p.id]={...p,shape:new Path2D(proof.path)};
+    const approved=p.locked&&proof.status==='locked';
+    if(!approved&&proof.status!=='review')throw Error(proof.id+' '+(proof.reason||proof.status+' '+JSON.stringify(proof.failed)));
+    cuts[p.id]={...p,shape:new Path2D(approved?p.path:proof.path)};
   }
   const pins=[[441,1218],[452,1184],[480,1156],[520,1139],[565,1133],[621,1142],[661,1159],[680,1178],[686,1196]];
   const pixels=g.getImageData(0,0,scan.width,scan.height).data;
@@ -36,15 +36,15 @@ export async function preparePrint(){
     const i=(Math.round(x)+Math.round(y)*scan.width)*4;
     return .299*pixels[i]+.587*pixels[i+1]+.114*pixels[i+2];
   }));
-  const scarf=new Path2D('M709 1328Q822 1171 952 1150Q978 1148 1005 1218L1012 1070L703 1070Z');
+  const scarf=new Path2D(cuts.scarf.front);
 
   function draw(ctx,id,offset=true,front=false,tilt=0){
     const piece=cuts[id],[x,y,w,h]=piece.box;
     ctx.save();
     if(offset&&piece.offset)ctx.translate(...piece.offset);
     ctx.translate(x+w/2,y+h/2);ctx.rotate(tilt*Math.PI/180);ctx.translate(-x-w/2,-y-h/2);
-    ctx.clip(piece.shape,'evenodd');
     if(front)ctx.clip(id==='hat'?seam:scarf);
+    ctx.clip(piece.shape,'evenodd');
     ctx.drawImage(scan,0,0);
     ctx.restore();
   }
