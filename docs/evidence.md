@@ -8,6 +8,8 @@
 
 [帽檐特写](pivot.gif)录自蒂罗尔篇。互换羽饰帽后，汉斯头上的帽子从 −13° 转到 16°，多莉头上的帽子从 14° 转到 −15°。录制时用绿点标出了前后片共用的旋转中心。
 
+[铃鼓装](sleeves.gif)开头并排展示[原图、U²-Net 和纸上裁衣的输出](sleeves.png)，取自下方对比的第一行。穿戴录自 [W&W Wiki 意大利篇](https://ww-wiki.fluorescentmice.fun/#/research/books/stickers/dolly/world?plate=italy)，末尾以 0.2 倍速同步回放全身和肩部特写。
+
 `npm run proof` 使用已保存的遮罩和识别稿，生成[封面](cover.jpg)、[试穿](comparison.png)、[帽檐](brim.png)、[三角度试戴](angles.png)、[模型对比](models.png)和[图注](captions.png)静态图。运行时无需连接 Wiki，也不会覆盖 GIF。
 
 ```sh
@@ -18,6 +20,8 @@ npm run proof
 ```
 
 ## 通用去底与纸偶裁切
+
+![铃鼓装、吉他和红帽的原图、U²-Net、U²-Netp 与纸上裁衣输出](models.png)
 
 [生成脚本](../tools/baselines.js)从 1080 × 1396 的意大利篇原图截取以下矩形。数字依次为左上角 x、y、宽、高，以左上角为原点，每侧含 18 像素余量。
 

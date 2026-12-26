@@ -27,9 +27,14 @@
 <a id="rembg"></a>
 ## 白袖与折耳
 
-[rembg](https://github.com/danielgatis/rembg) 自动去底时，白袖和折耳一起消失了。纸上裁衣借助手工标注的轮廓、折耳和图注框，保留了白袖和举铃鼓的手。[复测数据](docs/evidence.md)
+用 [rembg](https://github.com/danielgatis/rembg) 抠这套衣服，白袖和铃鼓也被裁掉了。纸上裁衣沿手工标注的轮廓寻找墨线，把折耳和衣袖分开。[复测数据](docs/evidence.md)
 
-![从左至右为原图、U²-Net、U²-Netp 和纸上裁衣的裁切结果](docs/models.png)
+<a href="https://ww-wiki.fluorescentmice.fun/#/research/books/stickers/dolly/world?plate=italy">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="docs/sleeves.png">
+    <img src="docs/sleeves.gif" alt="铃鼓装原图、rembg 的 U²-Net 与纸上裁衣的裁切结果。多莉穿上铃鼓装，两肩的折耳向内翻，随后以五分之一速度回放">
+  </picture>
+</a>
 
 <a id="captions"></a>
 ## 图注识别
